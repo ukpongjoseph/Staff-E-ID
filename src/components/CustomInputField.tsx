@@ -1,32 +1,48 @@
 'use client'
 
 
-import { Box } from '@mui/material'
-import {Field, useController, type Control, type FieldValues} from 'react-hook-form'
+import { Box, IconButton, TextField, Typography } from '@mui/material'
+import {Path, useController, type Control, type FieldValues} from 'react-hook-form'
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import { useState } from 'react';
 
 type customInputProp<T extends FieldValues>={
     required? : boolean,
     label : string,
     type : 'text' | 'password',
     placeholder : string,
-    style : React.CSSProperties,
+    style? : React.CSSProperties,
     disabled? : boolean,
     helperText? : string,
     control : Control<T>,
-    defaultValue? : any
-    name : any
+    name : Path<T>
 }
 
 
-export default function CustomInputField<T extends FieldValues>({name, defaultValue, control, type}:customInputProp<T>){
-    const {field, formState, fieldState} = useController({
+export default function CustomInputField<T extends FieldValues>({name, control, type, placeholder, label, style, required}:customInputProp<T>){
+    const {field, fieldState} = useController({
         name,
-        defaultValue,
         control
     })
+    const error = fieldState.error
+    const [reveal, setReveal] = useState<boolean>(false)
+    const isPassword = type==='password'
     return (
         <Box>
-
+            <Typography>{label} {required&&<Box component={'span'} sx={{color:'red'}}>*</Box>}</Typography>
+            <TextField sx={{
+                ...style
+            }} slotProps={{
+                input : {
+                    endAdornment : type=='password'&&<IconButton onClick={()=>{setReveal(!reveal)}}>
+                        {
+                            reveal?<VisibilityIcon/>:<VisibilityOffIcon/>
+                        }
+                    </IconButton>
+                }
+            }} type={(!isPassword&&reveal)?'text':(isPassword)?'password':type} placeholder={placeholder} {...field}/>
+            {error && <Typography>{error.message}</Typography>}
         </Box>
     )
 }
