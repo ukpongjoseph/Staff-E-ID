@@ -2,12 +2,12 @@
 
 
 import { Box, IconButton, TextField, Typography } from '@mui/material'
-import {Path, useController, type Control, type FieldValues} from 'react-hook-form'
+import {FieldPath, useController, type Control, type FieldValues} from 'react-hook-form'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { useState } from 'react';
 
-type customInputProp<T extends FieldValues>={
+interface customInputProp<T extends FieldValues>{
     required? : boolean,
     label : string,
     type : 'text' | 'password',
@@ -16,7 +16,7 @@ type customInputProp<T extends FieldValues>={
     disabled? : boolean,
     helperText? : string,
     control : Control<T>,
-    name : Path<T>
+    name : FieldPath<T>
 }
 
 

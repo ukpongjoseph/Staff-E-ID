@@ -16,8 +16,10 @@ export default function SignInPage(){
         password : z.string()
     })
 
+    type Form = z.infer<typeof signInSchema>
+
     // reset is used for the password field. To reset on failed login
-    const {register, watch, control, handleSubmit, reset} = useForm<signInData>({
+    const {watch, control, handleSubmit, reset} = useForm<Form>({
         mode : 'onTouched',
         disabled,
         resolver : zodResolver(signInSchema),
@@ -26,9 +28,11 @@ export default function SignInPage(){
             password : ""
         },
     })
-    const submitForm = (data : signInData) => {
+    const submitForm = (data : Form) => {
         // we will setDisabled to be true here to disable interaction as soon as user clicks submit
         try {
+            console.log(form)
+            console.log(data)
             setDisabled(true)
             setSubmitting(true)
             console.log(data)
@@ -53,13 +57,20 @@ export default function SignInPage(){
             <Box component={"span"}>
                 <Box component={"img"} src={""} alt=""/>
             </Box>
+
+            {/* Loading state */}
+            {submitting && <Box>
+                                
+                           </Box>}
+            
+
             <Box sx={{
                 display : "flex",
                 flexDirection : "column",
                 gap : "15px"
             }} onSubmit={handleSubmit(submitForm)} component={"form"}>
-                <CustomInputField {...register('id', {required: true})}/>
-                <CustomInputField {...register('password', {required: true, maxLength : 8})}/>
+                <CustomInputField control={control} label="ID" type="text" placeholder="Enter your staffID" name="id"/>
+                <CustomInputField control={control} label="Password" type="password" placeholder="Enter your password" name="password"/>
                 <Button disabled={submitting && !form}>Login</Button>
             </Box>
         </Box>
