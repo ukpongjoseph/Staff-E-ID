@@ -44,7 +44,7 @@ export default function SignInPage(){
     // on page render, also useful on form submission
     useEffect(()=>{
         reset()
-    })
+    },[])
     // watches the entire form
     const form = watch();
     return (
@@ -54,9 +54,9 @@ export default function SignInPage(){
             gap : "20px"
         }}>
             {/* image div */}
-            <Box component={"span"}>
+            {/* <Box component={"span"}>
                 <Box component={"img"} src={""} alt=""/>
-            </Box>
+            </Box> */}
 
             {/* Loading state */}
             {submitting && <Box>

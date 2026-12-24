@@ -27,7 +27,7 @@ export default function CustomInputField<T extends FieldValues>({name, control, 
     })
     const error = fieldState.error
     const [reveal, setReveal] = useState<boolean>(false)
-    const isPassword = type==='password'
+    const isPassword = (type==='password') && (reveal)
     return (
         <Box>
             <Typography>{label} {required&&<Box component={'span'} sx={{color:'red'}}>*</Box>}</Typography>
@@ -37,11 +37,11 @@ export default function CustomInputField<T extends FieldValues>({name, control, 
                 input : {
                     endAdornment : type=='password'&&<IconButton onClick={()=>{setReveal(!reveal)}}>
                         {
-                            reveal?<VisibilityIcon/>:<VisibilityOffIcon/>
+                            reveal?<VisibilityOffIcon/>:<VisibilityIcon/>
                         }
                     </IconButton>
                 }
-            }} type={(!isPassword&&reveal)?'text':(isPassword)?'password':type} placeholder={placeholder} {...field}/>
+            }} type={(!isPassword)?'text':(isPassword)?'password':type} placeholder={placeholder} {...field}/>
             {error && <Typography>{error.message}</Typography>}
         </Box>
     )
