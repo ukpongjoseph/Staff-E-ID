@@ -1,8 +1,8 @@
 "use client";
 
 import { Box, Button } from "@mui/material";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import type { signInData } from "@/types/index";
@@ -10,19 +10,17 @@ import CustomInputField from "@/components/CustomInputField";
 import dscLogo from "@/assets/images.jpg";
 import Image from "next/image";
 import { buttonAnimation } from "@/sttyles/animations";
-const signInSchema = z.object({
-  id: z.string().length(10),
-  password: z.string().length(6, "Password must be exactly 6 characters"),
-});
+
 export default function SignInPage() {
+
   const [disabled, setDisabled] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
 
-  type Form = z.infer<typeof signInSchema>;
+ 
 
   // reset is used for the password field. To reset on failed login
-  const { watch, control, handleSubmit, reset } = useForm<Form>({
-    // mode: "onTouched",
+  const { watch, control, handleSubmit, reset } = useForm<signInData>({
+    mode: "onTouched",
     disabled,
     resolver: zodResolver(signInSchema),
     defaultValues: {
@@ -45,9 +43,14 @@ export default function SignInPage() {
     }
   };
 
-  // watches the entire form
-  const formId = watch("id");
-  const formPassword = watch("password");
+//   watches the entire form
+  const [formId, formPassword] = watch(["id", "password"]);
+
+//   const watchedValue = useWatch({
+//     name : ['id', 'password'],
+//     control
+//   })
+//   alert(watchedValue)
   return (
     <Box
       sx={{
@@ -104,6 +107,7 @@ export default function SignInPage() {
           type="submit"
           variant="contained"
           disabled={submitting || !formId || !formPassword}
+        //   disabled={submitting}
         >
           Login
         </Button>

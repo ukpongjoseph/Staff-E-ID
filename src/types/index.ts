@@ -1,3 +1,6 @@
+import * as z from "zod"
+import {signInSchema} from '@/'
+
 export type idData = {
     id : string,
     fullname : string,
@@ -14,6 +17,9 @@ export type signInData = {
     id : string,
     password : string
 }
+
+export type signDataPayload = z.infer<typeof signInSchema>
+
 
 export type subsidiary = 'IT' | 'Sales' | 'Customer support' | 'Media' | 'Emisson' | 'Royal Crest' | 'Digikolo' | 'HR & Admin' | 'Legal' | 'Naingate' | 'Client Operations' | 'Finance' | 'Compliance'
 
