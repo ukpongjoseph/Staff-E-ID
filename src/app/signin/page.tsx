@@ -9,6 +9,7 @@ import type { signInData } from "@/types/index";
 import CustomInputField from "@/components/CustomInputField";
 import dscLogo from "@/assets/images.jpg";
 import Image from "next/image";
+import { buttonAnimation } from "@/sttyles/animations";
 const signInSchema = z.object({
   id: z.string().length(10),
   password: z.string().length(6, "Password must be exactly 6 characters"),
@@ -45,8 +46,8 @@ export default function SignInPage() {
   };
 
   // watches the entire form
-  const formId = watch('id');
-  const formPassword = watch('password');
+  const formId = watch("id");
+  const formPassword = watch("password");
   return (
     <Box
       sx={{
@@ -55,14 +56,21 @@ export default function SignInPage() {
         gap: "20px",
       }}
     >
-      {/* image div */}
+      {/* image div
       <Box component={"span"}>
         <Box component={"img"} src={dscLogo.src} alt="" />
-      </Box>
+      </Box> */}
 
       {/* Next Image */}
-      <Image src={dscLogo} alt="dsc logo" />
-
+      <Box>
+        <Image
+          loading="eager"
+          src={dscLogo}
+          alt="dsc logo"
+          width={200}
+          height={200}
+        />
+      </Box>
       {/* Loading state */}
       {submitting && <Box></Box>}
 
@@ -89,7 +97,14 @@ export default function SignInPage() {
           placeholder="Enter your password"
           name="password"
         />
-        <Button type="submit" variant="contained" disabled={submitting || !formId || !formPassword}>
+        <Button
+          sx={{
+            "&:hover": buttonAnimation,
+          }}
+          type="submit"
+          variant="contained"
+          disabled={submitting || !formId || !formPassword}
+        >
           Login
         </Button>
       </Box>
