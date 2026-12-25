@@ -1,5 +1,5 @@
 import * as z from "zod"
-import {signInSchema} from '@/'
+import {signInSchema} from '@/config/index'
 
 export type idData = {
     id : string,
@@ -13,12 +13,8 @@ export type idData = {
     staff : boolean,
     dateIssued : Date
 }
-export type signInData = {
-    id : string,
-    password : string
-}
 
-export type signDataPayload = z.infer<typeof signInSchema>
+export type signInDataPayload = z.infer<typeof signInSchema>
 
 
 export type subsidiary = 'IT' | 'Sales' | 'Customer support' | 'Media' | 'Emisson' | 'Royal Crest' | 'Digikolo' | 'HR & Admin' | 'Legal' | 'Naingate' | 'Client Operations' | 'Finance' | 'Compliance'
@@ -78,4 +74,6 @@ export const staffDepartmentSlug : Record<subsidiary,{title:string, code : strin
         code : 'CPL'
     },
 }
+
+export { signInSchema }
 

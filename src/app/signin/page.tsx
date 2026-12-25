@@ -2,14 +2,14 @@
 
 import { Box, Button } from "@mui/material";
 import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import type { signInData } from "@/types/index";
+import type { signInDataPayload } from "@/types/index";
 import CustomInputField from "@/components/CustomInputField";
 import dscLogo from "@/assets/images.jpg";
 import Image from "next/image";
 import { buttonAnimation } from "@/sttyles/animations";
+import { signInSchema } from "@/types/index";
 
 export default function SignInPage() {
 
@@ -19,7 +19,7 @@ export default function SignInPage() {
  
 
   // reset is used for the password field. To reset on failed login
-  const { watch, control, handleSubmit, reset } = useForm<signInData>({
+  const { control, handleSubmit, formState : {isValid}} = useForm<signInDataPayload>({
     mode: "onTouched",
     disabled,
     resolver: zodResolver(signInSchema),
@@ -28,29 +28,23 @@ export default function SignInPage() {
       password: "",
     },
   });
-  const submitForm = (data: Form) => {
-    alert("submitting form");
+  const submitForm = (data: signInDataPayload) => {
+    if(isValid)alert("submitting form");
+    console.log(isValid)
     // we will setDisabled to be true here to disable interaction as soon as user clicks submit
     try {
-      console.log(formId);
-      console.log(formPassword);
       console.log(data);
       setDisabled(true);
       setSubmitting(true);
+      setTimeout(()=>{
+        setSubmitting(false)
+      }, 1000)
     } catch (error) {
       setSubmitting(false);
       alert(error);
     }
   };
 
-//   watches the entire form
-  const [formId, formPassword] = watch(["id", "password"]);
-
-//   const watchedValue = useWatch({
-//     name : ['id', 'password'],
-//     control
-//   })
-//   alert(watchedValue)
   return (
     <Box
       sx={{
@@ -106,8 +100,7 @@ export default function SignInPage() {
           }}
           type="submit"
           variant="contained"
-          disabled={submitting || !formId || !formPassword}
-        //   disabled={submitting}
+          disabled={!isValid}
         >
           Login
         </Button>
