@@ -1,6 +1,12 @@
 "use client";
 
-import { Box, Button } from "@mui/material";
+import {
+  Backdrop,
+  Box,
+  Button,
+  CircularProgress,
+  Typography,
+} from "@mui/material";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,17 +15,19 @@ import CustomInputField from "@/components/CustomInputField";
 import dscLogo from "@/assets/images.jpg";
 import Image from "next/image";
 import { buttonAnimation } from "@/sttyles/animations";
-import { signInSchema } from "@/types/index";
+import { signInSchema } from "@/config/index";
+import Link from "next/link";
 
 export default function SignInPage() {
-
   const [disabled, setDisabled] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
 
- 
-
   // reset is used for the password field. To reset on failed login
-  const { control, handleSubmit, formState : {isValid}} = useForm<signInDataPayload>({
+  const {
+    control,
+    handleSubmit,
+    formState: { isValid },
+  } = useForm<signInDataPayload>({
     mode: "onTouched",
     disabled,
     resolver: zodResolver(signInSchema),
@@ -29,18 +37,17 @@ export default function SignInPage() {
     },
   });
   const submitForm = (data: signInDataPayload) => {
-    if(isValid)alert("submitting form");
-    console.log(isValid)
     // we will setDisabled to be true here to disable interaction as soon as user clicks submit
     try {
+      setSubmitting((prevState) => !prevState);
+      setDisabled((prevState) => !prevState);
+      setTimeout(() => {
+        setSubmitting((prevState) => !prevState);
+        setDisabled((prevState) => !prevState);
+      }, 1000);
       console.log(data);
-      setDisabled(true);
-      setSubmitting(true);
-      setTimeout(()=>{
-        setSubmitting(false)
-      }, 1000)
     } catch (error) {
-      setSubmitting(false);
+      setSubmitting((prevState) => !prevState);
       alert(error);
     }
   };
@@ -51,13 +58,10 @@ export default function SignInPage() {
         display: "flex",
         flexDirection: "column",
         gap: "20px",
+        alignItems: "center",
+        justifyContent: "center",
       }}
     >
-      {/* image div
-      <Box component={"span"}>
-        <Box component={"img"} src={dscLogo.src} alt="" />
-      </Box> */}
-
       {/* Next Image */}
       <Box>
         <Image
@@ -69,7 +73,28 @@ export default function SignInPage() {
         />
       </Box>
       {/* Loading state */}
-      {submitting && <Box></Box>}
+      {submitting && (
+        <Box
+          sx={{
+            zIndex: 1,
+          }}
+        >
+          <Backdrop
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "auto",
+              gap : "20px"
+            }}
+            open={submitting}
+          >
+            <CircularProgress sx={{ color: "blue" }} />
+            <Typography sx={{color : "white"}}>Signing In....</Typography>
+          </Backdrop>
+        </Box>
+      )}
 
       <Box
         sx={{
@@ -86,6 +111,7 @@ export default function SignInPage() {
           type="text"
           placeholder="Enter your staffID"
           name="id"
+          required
         />
         <CustomInputField
           control={control}
@@ -93,6 +119,7 @@ export default function SignInPage() {
           type="password"
           placeholder="Enter your password"
           name="password"
+          required
         />
         <Button
           sx={{
@@ -102,8 +129,14 @@ export default function SignInPage() {
           variant="contained"
           disabled={!isValid}
         >
-          Login
+          {submitting ? "Submitting..." : "Login"}
         </Button>
+        <Typography variant="overline" sx={{ textTransform: "none" }}>
+          Don&apos;t have an account yet?{" "}
+          <Box component={"span"} sx={{ color: "blue" }}>
+            <Link href={"/signup"}>Sign up</Link>
+          </Box>
+        </Typography>
       </Box>
     </Box>
   );

@@ -10,7 +10,7 @@ import { useState } from 'react';
 interface customInputProp<T extends FieldValues>{
     required? : boolean,
     label : string,
-    type : 'text' | 'password',
+    type : 'text' | 'password' | 'email',
     placeholder : string,
     style? : React.CSSProperties,
     disabled? : boolean,
@@ -26,7 +26,7 @@ export default function CustomInputField<T extends FieldValues>({name, control, 
         control
     })
     const error = fieldState.error
-    const [reveal, setReveal] = useState<boolean>(false)
+    const [reveal, setReveal] = useState<boolean>(type==='password')
     const isPassword = (type==='password') && (reveal)
     return (
         <Box>
