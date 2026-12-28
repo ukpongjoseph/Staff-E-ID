@@ -1,4 +1,5 @@
 'use client'
+import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
 
 interface customDropdownProp<T extends FieldValues>{
     label : string,
@@ -6,12 +7,17 @@ interface customDropdownProp<T extends FieldValues>{
     required? : boolean
     options : string[]
     name : FieldPath<T>
-    style? : React.CSSProperties
+    style? : React.CSSProperties,
 }
 
 import { Box, MenuItem, Select, Typography } from "@mui/material";
 import { Control, FieldPath, FieldValues, useController } from "react-hook-form";
 
+export function customDropdown(){
+    return <>
+        <UnfoldMoreIcon></UnfoldMoreIcon>
+    </>
+}
 export default function CustomDropdownInput<T extends FieldValues>({name, control, label, required, options}:customDropdownProp<T>){
     const {field, fieldState} = useController({
         name,
@@ -21,11 +27,19 @@ export default function CustomDropdownInput<T extends FieldValues>({name, contro
     return (
         <Box>
             <Typography>{label} {required&&<Box component={'span'} sx={{color:'red'}}>*</Box>}</Typography>
-            <Select>
+            
+            <Select IconComponent={customDropdown} {...field} displayEmpty renderValue={(selected)=>{
+                if(selected.length===0){
+                    return <Box component={"span"} sx={{color : 'grey'}}>{`Select your ${name}`}</Box>
+                }else{
+                    return selected
+                }
+            }}>
                 {
-                    options.map((option)=><MenuItem/>)
+                    options.map((option)=><MenuItem value={option}>{option}</MenuItem>)
                 }
             </Select>
+            {error&&<Typography>{error.message}</Typography>}
         </Box>
     )
 }

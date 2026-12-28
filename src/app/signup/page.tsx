@@ -7,7 +7,7 @@ import {
   CircularProgress,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { idData, signUpDataPayload } from "@/types/index";
@@ -20,31 +20,40 @@ import Link from "next/link";
 import { idKey } from "@/config/index";
 import CustomDropdownInput from "@/components/CustomDropdownInput";
 import { generateId } from "@/util";
-
+interface customErrorOption extends ErrorOptions {
+  cause: string;
+}
 export default function SignInPage() {
   const [disabled, setDisabled] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
+  const [defaultVal, setDefaultVal] = useState({
+    fullname: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    department: "" as any,
+    phoneNo: "",
+    gender: "",
+  });
 
   // reset is used for the password field. To reset on failed login
   const {
     control,
+    reset,
     handleSubmit,
-    formState: { isValid },
+    formState: { isValid, isSubmitSuccessful },
   } = useForm<signUpDataPayload>({
     mode: "onTouched",
     disabled,
     resolver: zodResolver(signUpSchema),
-    defaultValues: {
-      fullname: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-      department: undefined,
-      phoneNo: "",
-      gender: ""
-    },
+    defaultValues: defaultVal,
   });
-  const submitForm = (data: signUpDataPayload) => {
+
+  useEffect(() => {
+    if (isSubmitSuccessful) reset();
+  }, [reset, isSubmitSuccessful]);
+
+  const submitForm = async (data: signUpDataPayload) => {
     // we will setDisabled to be true here to disable interaction as soon as user clicks submit
     try {
       setSubmitting((prevState) => !prevState);
@@ -53,16 +62,35 @@ export default function SignInPage() {
         setSubmitting((prevState) => !prevState);
         setDisabled((prevState) => !prevState);
       }, 3000);
-      console.log(data);
-      const userData:idData = {
-        id : generateId('IT'),
-        staff : true,
-        dateIssued : Intl.DateTimeFormat('en-NG').format(Date.now()),
-        updatedAt : Intl.DateTimeFormat('en-NG').format(Date.now()),
-        ...data
+      if (data.department !== undefined) {
+        const userData: idData = {
+          id: generateId(data.department),
+          staff: true,
+          dateIssued: Intl.DateTimeFormat("en-NG").format(Date.now()),
+          updatedAt: Intl.DateTimeFormat("en-NG").format(Date.now()),
+          ...data,
+        };
+        //   save the user data in localStorage using theb idKey.
+        localStorage.setItem(idKey, JSON.stringify(userData));
+        setDefaultVal({
+          fullname: "",
+          email: "",
+          password: "",
+          confirmPassword: "",
+          department: undefined,
+          phoneNo: "",
+          gender: "",
+        });
+      } else {
+        // customizing the thrown error
+        const errorOption: customErrorOption = {
+          cause: `Provided department is ${data.department}`,
+        };
+        throw Error(
+          "Cannot generate userId due to Invalid department",
+          errorOption,
+        );
       }
-    //   save the user data in localStorage using theb idKey.
-    localStorage.setItem(idKey,JSON.stringify(userData))
     } catch (error) {
       setSubmitting((prevState) => !prevState);
       alert(error);
@@ -78,13 +106,25 @@ export default function SignInPage() {
       }}
     >
       {/* Next Image */}
-      <Box>
+      <Box
+        sx={{
+          height: "100px",
+          width: "100px",
+          margin: "auto",
+          borderRadius: "10px",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+        }}
+      >
         <Image
           loading="eager"
           src={dscLogo}
           alt="dsc logo"
-          width={200}
-          height={200}
+          width={70}
+          height={70}
         />
       </Box>
 
@@ -103,11 +143,11 @@ export default function SignInPage() {
               alignItems: "center",
               justifyContent: "center",
               margin: "auto",
-              gap : "20px"
+              gap: "20px",
             }}
           >
             <CircularProgress sx={{ color: "blue" }} />
-            <Typography sx={{color : "white"}}>Signing Up....</Typography>
+            <Typography sx={{ color: "white" }}>Signing Up....</Typography>
           </Backdrop>
         </Box>
       )}
@@ -117,6 +157,9 @@ export default function SignInPage() {
           display: "flex",
           flexDirection: "column",
           gap: "15px",
+          borderRadius: "20px",
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+          p: 5,
         }}
         onSubmit={handleSubmit(submitForm)}
         component={"form"}
@@ -163,8 +206,20 @@ export default function SignInPage() {
           name="phoneNo"
           required
         />
-        <CustomDropdownInput name="gender" control={control} label="Enter your gender" options={gender} required/>
-        <CustomDropdownInput name="department" control={control} label="Enter your department" options={departments} required/>
+        <CustomDropdownInput
+          name="gender"
+          control={control}
+          label="Enter your gender"
+          options={gender}
+          required
+        />
+        <CustomDropdownInput
+          name="department"
+          control={control}
+          label="Enter your department"
+          options={departments}
+          required
+        />
         <Button
           sx={{
             "&:hover": buttonAnimation,
@@ -185,3 +240,6 @@ export default function SignInPage() {
     </Box>
   );
 }
+
+// "e.g IT for IT Department"
+// "male or female"

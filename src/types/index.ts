@@ -20,6 +20,3 @@ export type signUpDataPayload = z.infer<typeof signUpSchema>
 
 
 export type subsidiary = 'IT' | 'Sales' | 'Customer support' | 'Media' | 'Emisson' | 'Royal Crest' | 'Digikolo' | 'HR & Admin' | 'Legal' | 'Naingate' | 'Client Operations' | 'Finance' | 'Compliance'
-
-
-

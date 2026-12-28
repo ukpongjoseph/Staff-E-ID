@@ -7,7 +7,7 @@ import {
   CircularProgress,
   Typography,
 } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { signInDataPayload } from "@/types/index";
@@ -25,17 +25,23 @@ export default function SignInPage() {
   // reset is used for the password field. To reset on failed login
   const {
     control,
+    reset,
     handleSubmit,
-    formState: { isValid },
+    formState: { isValid, isSubmitSuccessful },
   } = useForm<signInDataPayload>({
     mode: "onTouched",
     disabled,
     resolver: zodResolver(signInSchema),
     defaultValues: {
-      id: "",
+      email: "",
       password: "",
     },
   });
+
+  useEffect(() => {
+    if (isSubmitSuccessful) reset();
+  }, [isSubmitSuccessful, reset]);
+
   const submitForm = (data: signInDataPayload) => {
     // we will setDisabled to be true here to disable interaction as soon as user clicks submit
     try {
@@ -63,13 +69,25 @@ export default function SignInPage() {
       }}
     >
       {/* Next Image */}
-      <Box>
+      <Box
+        sx={{
+          height: "100px",
+          width: "100px",
+          margin: "auto",
+          borderRadius: "10px",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+        }}
+      >
         <Image
           loading="eager"
           src={dscLogo}
           alt="dsc logo"
-          width={200}
-          height={200}
+          width={70}
+          height={70}
         />
       </Box>
       {/* Loading state */}
@@ -86,12 +104,12 @@ export default function SignInPage() {
               alignItems: "center",
               justifyContent: "center",
               margin: "auto",
-              gap : "20px"
+              gap: "20px",
             }}
             open={submitting}
           >
             <CircularProgress sx={{ color: "blue" }} />
-            <Typography sx={{color : "white"}}>Signing In....</Typography>
+            <Typography sx={{ color: "white" }}>Signing In....</Typography>
           </Backdrop>
         </Box>
       )}
@@ -101,16 +119,19 @@ export default function SignInPage() {
           display: "flex",
           flexDirection: "column",
           gap: "15px",
+          borderRadius: "20px",
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+          p: 5,
         }}
         onSubmit={handleSubmit(submitForm)}
         component={"form"}
       >
         <CustomInputField
           control={control}
-          label="ID"
-          type="text"
-          placeholder="Enter your staffID"
-          name="id"
+          label="E-mail"
+          type="email"
+          placeholder="Enter your E-mail address"
+          name="email"
           required
         />
         <CustomInputField
