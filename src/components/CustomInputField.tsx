@@ -1,7 +1,7 @@
 'use client'
 
 
-import { Box, IconButton, TextField, Typography } from '@mui/material'
+import { Box, Fade, IconButton, TextField, Typography } from '@mui/material'
 import {FieldPath, useController, type Control, type FieldValues} from 'react-hook-form'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import VisibilityIcon from '@mui/icons-material/Visibility';
@@ -30,7 +30,7 @@ export default function CustomInputField<T extends FieldValues>({name, control, 
     const [reveal, setReveal] = useState<boolean>(type==='password')
     const isPassword = (type==='password') && (reveal)
     return (
-        <Box>
+            <Box>
             <Typography>{label} {required&&<Box component={'span'} sx={{color:'red'}}>*</Box>}</Typography>
             <TextField sx={{
                 ...style

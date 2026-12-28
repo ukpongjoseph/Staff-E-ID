@@ -17,6 +17,8 @@ import Image from "next/image";
 import { buttonAnimation } from "@/sttyles/animations";
 import { signInSchema } from "@/config/index";
 import Link from "next/link";
+import CustomFade from "@/components/CustomFade";
+import MicroReveal from "@/components/MicroReveal";
 
 export default function SignInPage() {
   const [disabled, setDisabled] = useState<boolean>(false);
@@ -69,27 +71,29 @@ export default function SignInPage() {
       }}
     >
       {/* Next Image */}
-      <Box
-        sx={{
-          height: "100px",
-          width: "100px",
-          margin: "auto",
-          borderRadius: "10px",
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-        }}
-      >
-        <Image
-          loading="eager"
-          src={dscLogo}
-          alt="dsc logo"
-          width={70}
-          height={70}
-        />
-      </Box>
+      <MicroReveal duration={50}>
+        <Box
+          sx={{
+            height: "100px",
+            width: "100px",
+            margin: "auto",
+            borderRadius: "10px",
+            overflow: "hidden",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+          }}
+        >
+          <Image
+            loading="eager"
+            src={dscLogo}
+            alt="dsc logo"
+            width={70}
+            height={70}
+          />
+        </Box>
+      </MicroReveal>
       {/* Loading state */}
       {submitting && (
         <Box
@@ -114,51 +118,60 @@ export default function SignInPage() {
         </Box>
       )}
 
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "15px",
-          borderRadius: "20px",
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-          p: 5,
-        }}
-        onSubmit={handleSubmit(submitForm)}
-        component={"form"}
-      >
-        <CustomInputField
-          control={control}
-          label="E-mail"
-          type="email"
-          placeholder="Enter your E-mail address"
-          name="email"
-          required
-        />
-        <CustomInputField
-          control={control}
-          label="Password"
-          type="password"
-          placeholder="Enter your password"
-          name="password"
-          required
-        />
-        <Button
+      <MicroReveal duration={100}>
+        <Box
           sx={{
-            "&:hover": buttonAnimation,
+            display: "flex",
+            flexDirection: "column",
+            gap: "15px",
+            borderRadius: "20px",
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+            p: 5,
           }}
-          type="submit"
-          variant="contained"
-          disabled={!isValid}
+          onSubmit={handleSubmit(submitForm)}
+          component={"form"}
         >
-          {submitting ? "Submitting..." : "Login"}
-        </Button>
-        <Typography variant="overline" sx={{ textTransform: "none" }}>
-          Don&apos;t have an account yet?{" "}
-          <Box component={"span"} sx={{ color: "blue" }}>
-            <Link href={"/signup"}>Sign up</Link>
-          </Box>
-        </Typography>
-      </Box>
+          <CustomFade timeout={100}>
+            <CustomInputField
+              control={control}
+              label="E-mail"
+              type="email"
+              placeholder="Enter your E-mail address"
+              name="email"
+              required
+            />
+          </CustomFade>
+
+          <CustomFade timeout={200}>
+            <CustomInputField
+              control={control}
+              label="Password"
+              type="password"
+              placeholder="Enter your password"
+              name="password"
+              required
+            />
+          </CustomFade>
+          <CustomFade timeout={300}>
+            <Button
+              sx={{
+                "&:hover": buttonAnimation,
+              }}
+              type="submit"
+              variant="contained"
+              disabled={!isValid}
+            >
+              {submitting ? "Submitting..." : "Login"}
+            </Button>
+          </CustomFade>
+          <Typography variant="overline" sx={{ textTransform: "none" }}>
+            Don&apos;t have an account yet?{" "}
+            <Box component={"span"} sx={{ color: "blue" }}>
+              <Link href={"/signup"}>Sign up</Link>
+            </Box>
+          </Typography>
+        </Box>
+      </MicroReveal>
     </Box>
   );
 }
