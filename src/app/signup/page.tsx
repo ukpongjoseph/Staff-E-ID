@@ -21,6 +21,7 @@ import { idKey } from "@/config/index";
 import CustomDropdownInput from "@/components/CustomDropdownInput";
 import { generateId } from "@/util";
 import CustomFade from "@/components/CustomFade";
+import MicroReveal from "@/components/MicroReveal";
 interface customErrorOption extends ErrorOptions {
   cause: string;
 }
@@ -108,30 +109,38 @@ export default function SignInPage() {
         display: "flex",
         flexDirection: "column",
         gap: "20px",
+        width: {
+          mobile: "95%",
+          tablet: "60%",
+          laptop: "40%",
+        },
       }}
     >
       {/* Next Image */}
-      <Box
-        sx={{
-          height: "100px",
-          width: "100px",
-          margin: "auto",
-          borderRadius: "10px",
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-        }}
-      >
-        <Image
-          loading="eager"
-          src={dscLogo}
-          alt="dsc logo"
-          width={70}
-          height={70}
-        />
-      </Box>
+
+      <MicroReveal duration={50}>
+        <Box
+          sx={{
+            height: "100px",
+            width: "100px",
+            margin: "auto",
+            borderRadius: "10px",
+            overflow: "hidden",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+          }}
+        >
+          <Image
+            loading="eager"
+            src={dscLogo}
+            alt="dsc logo"
+            width={70}
+            height={70}
+          />
+        </Box>
+      </MicroReveal>
 
       {/* Loading state */}
       {submitting && (
@@ -156,108 +165,113 @@ export default function SignInPage() {
           </Backdrop>
         </Box>
       )}
+      <MicroReveal duration={100}>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "15px",
+            borderRadius: "20px",
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+            p: 5,
+            justifyContent:"center",
+          }}
+          onSubmit={handleSubmit(submitForm)}
+          component={"form"}
+        >
+          <CustomFade timeout={transformTimeout(25)}>
+            <CustomInputField
+              control={control}
+              label="Fullname"
+              type="text"
+              placeholder="Enter your full name"
+              name="fullname"
+              required
+            />
+          </CustomFade>
+          <CustomFade timeout={transformTimeout(50)}>
+            <CustomInputField
+              control={control}
+              label="Email"
+              type="email"
+              placeholder="Enter your email-address"
+              name="email"
+              required
+            />
+          </CustomFade>
+          <CustomFade timeout={transformTimeout(75)}>
+            <CustomInputField
+              control={control}
+              label="Password"
+              type="password"
+              placeholder="Enter your password"
+              name="password"
+              required
+            />
+          </CustomFade>
+          <CustomFade timeout={transformTimeout(100)}>
+            <CustomInputField
+              control={control}
+              label="Confirm Password"
+              type="password"
+              placeholder="Confirm your password"
+              name="confirmPassword"
+              required
+            />
+          </CustomFade>
+          {/* Department and phone numbers are drop down */}
 
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "15px",
-          borderRadius: "20px",
-          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-          p: 5,
-        }}
-        onSubmit={handleSubmit(submitForm)}
-        component={"form"}
-      >
-        <CustomFade timeout={transformTimeout(25)}>
-          <CustomInputField
-            control={control}
-            label="Fullname"
-            type="text"
-            placeholder="Enter your full name"
-            name="fullname"
-            required
-          />
-        </CustomFade>
-        <CustomFade timeout={transformTimeout(50)}>
-          <CustomInputField
-            control={control}
-            label="Email"
-            type="email"
-            placeholder="Enter your email-address"
-            name="email"
-            required
-          />
-        </CustomFade>
-        <CustomFade timeout={transformTimeout(75)}>
-          <CustomInputField
-            control={control}
-            label="Password"
-            type="password"
-            placeholder="Enter your password"
-            name="password"
-            required
-          />
-        </CustomFade>
-        <CustomFade timeout={transformTimeout(100)}>
-          <CustomInputField
-            control={control}
-            label="Confirm Password"
-            type="password"
-            placeholder="Confirm your password"
-            name="confirmPassword"
-            required
-          />
-        </CustomFade>
-        {/* Department and phone numbers are drop down */}
-
-        <CustomFade timeout={transformTimeout(125)}>
-          <CustomInputField
-            control={control}
-            label="Phone-Number"
-            type="text"
-            placeholder="Enter your Nigerian phone-number(can start with +234|234|0)"
-            name="phoneNo"
-            required
-          />
-        </CustomFade>
-        <CustomFade timeout={transformTimeout(150)}>
-          <CustomDropdownInput
-            name="gender"
-            control={control}
-            label="Enter your gender"
-            options={gender}
-            required
-          />
-        </CustomFade>
-        <CustomFade timeout={transformTimeout(175)}>
-          <CustomDropdownInput
-            name="department"
-            control={control}
-            label="Enter your department"
-            options={departments}
-            required
-          />
-        </CustomFade>
-        <CustomFade timeout={transformTimeout(200)}>
-          <Button
-            sx={{
-              "&:hover": buttonAnimation,
-            }}
-            type="submit"
-            variant="contained"
-            disabled={!isValid}
-          >
-            {submitting ? "Submitting..." : "Sign up"}
-          </Button>
-        </CustomFade>
-        <Typography variant="overline" sx={{ textTransform: "none" }}>
-          Already have an account ?{" "}
-          <Box sx={{ color: "blue" }} component={"span"}>
-            <Link href={"/signin"}>Sign in</Link>
-          </Box>
-        </Typography>
-      </Box>
+          <CustomFade timeout={transformTimeout(125)}>
+            <CustomInputField
+              control={control}
+              label="Phone-Number"
+              type="text"
+              placeholder="Enter your Nigerian phone-number(can start with +234|234|0)"
+              name="phoneNo"
+              required
+            />
+          </CustomFade>
+          <CustomFade timeout={transformTimeout(150)}>
+            <CustomDropdownInput
+              name="gender"
+              control={control}
+              label="Enter your gender"
+              options={gender}
+              required
+            />
+          </CustomFade>
+          <CustomFade timeout={transformTimeout(175)}>
+            <CustomDropdownInput
+              name="department"
+              control={control}
+              label="Enter your department"
+              options={departments}
+              required
+            />
+          </CustomFade>
+          <CustomFade timeout={transformTimeout(200)}>
+            <Button
+              sx={{
+                "&:hover": buttonAnimation,
+                width : "100%"
+              }}
+              type="submit"
+              variant="contained"
+              disabled={!isValid}
+            >
+              {submitting ? "Submitting..." : "Sign up"}
+            </Button>
+          </CustomFade>
+          <CustomFade timeout={transformTimeout(225)}>
+            <Typography variant="overline" sx={{ textTransform: "none" }}>
+              Already have an account ?{" "}
+              <Box sx={{ color: "blue" }} component={"span"}>
+                <Link href={"/signin"}>Sign in</Link>
+              </Box>
+            </Typography>
+          </CustomFade>
+        </Box>
+      </MicroReveal>
     </Box>
   );
 }

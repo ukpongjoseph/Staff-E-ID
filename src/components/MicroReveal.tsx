@@ -12,19 +12,19 @@ type ReavealProp = {
 const revealKeyframe = keyframes`
     0%{
         opacity:0;
-        transform:translateY(10px)
+        transform:translateY(12px)
     }
     25%{
         opacity:0.25;
-        transform:translateY(7.5px)
+        transform:translateY(9px)
     }
     50%{
         opacity:0.5;
-        transform:translateY(5px)
+        transform:translateY(6px)
     }
     75%{
         opacity:0.75;
-        transform:translateY(2.5px)
+        transform:translateY(3pxpx)
     }
     100%{
         opacity:1.0;
@@ -40,7 +40,7 @@ export default function MicroReveal({
   return (
     <Box
       sx={{
-        animation: `${revealKeyframe} ${duration}ms ${delay}ms`,
+        animation: `${revealKeyframe} ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms both`,
       }}
     >
       {children}

@@ -68,6 +68,11 @@ export default function SignInPage() {
         gap: "20px",
         alignItems: "center",
         justifyContent: "center",
+        width: {
+          mobile: "95%",
+          tablet: "60%",
+          laptop: "40%",
+        },
       }}
     >
       {/* Next Image */}
@@ -127,6 +132,7 @@ export default function SignInPage() {
             borderRadius: "20px",
             boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
             p: 5,
+            justifyContent:"center",
           }}
           onSubmit={handleSubmit(submitForm)}
           component={"form"}
@@ -156,6 +162,7 @@ export default function SignInPage() {
             <Button
               sx={{
                 "&:hover": buttonAnimation,
+                width : "100%"
               }}
               type="submit"
               variant="contained"
@@ -164,12 +171,14 @@ export default function SignInPage() {
               {submitting ? "Submitting..." : "Login"}
             </Button>
           </CustomFade>
-          <Typography variant="overline" sx={{ textTransform: "none" }}>
-            Don&apos;t have an account yet?{" "}
-            <Box component={"span"} sx={{ color: "blue" }}>
-              <Link href={"/signup"}>Sign up</Link>
-            </Box>
-          </Typography>
+          <CustomFade timeout={350}>
+            <Typography variant="overline" sx={{ textTransform: "none" }}>
+              Don&apos;t have an account yet?{" "}
+              <Box component={"span"} sx={{ color: "blue" }}>
+                <Link href={"/signup"}>Sign up</Link>
+              </Box>
+            </Typography>
+          </CustomFade>
         </Box>
       </MicroReveal>
     </Box>
