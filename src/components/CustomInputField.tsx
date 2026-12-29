@@ -75,7 +75,7 @@ export default function CustomInputField<T extends FieldValues>({
         placeholder={placeholder}
         {...field}
       />
-      {error && <Typography>{error.message}</Typography>}
+      {error && <Typography variant="overline" color="error" sx={{textTransform:"none"}}>{error.message}</Typography>}
     </Box>
   );
 }

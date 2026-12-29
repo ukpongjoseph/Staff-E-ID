@@ -74,7 +74,7 @@ export default function CustomDropdownInput<T extends FieldValues>({
           <MenuItem value={option}>{option}</MenuItem>
         ))}
       </Select>
-      {error && <Typography>{error.message}</Typography>}
+      {error && <Typography variant="overline" color="error" sx={{textTransform:"none"}}>{error.message}</Typography>}
     </Box>
   );
 }
