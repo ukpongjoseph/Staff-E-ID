@@ -112,8 +112,12 @@ export default function SignInPage() {
         width: {
           mobile: "95%",
           tablet: "60%",
-          laptop: "40%",
+          laptop: "30%",
         },
+        py: {
+            tablet : 5,
+            laptop : 9
+        }
       }}
     >
       {/* Next Image */}
@@ -262,7 +266,7 @@ export default function SignInPage() {
               {submitting ? "Submitting..." : "Sign up"}
             </Button>
           </CustomFade>
-          <CustomFade timeout={transformTimeout(225)}>
+          <CustomFade timeout={transformTimeout(225)} isText>
             <Typography variant="overline" sx={{ textTransform: "none" }}>
               Already have an account ?{" "}
               <Box sx={{ color: "blue" }} component={"span"}>

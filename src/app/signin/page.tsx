@@ -171,7 +171,7 @@ export default function SignInPage() {
               {submitting ? "Submitting..." : "Login"}
             </Button>
           </CustomFade>
-          <CustomFade timeout={350}>
+          <CustomFade timeout={350} isText>
             <Typography variant="overline" sx={{ textTransform: "none" }}>
               Don&apos;t have an account yet?{" "}
               <Box component={"span"} sx={{ color: "blue" }}>

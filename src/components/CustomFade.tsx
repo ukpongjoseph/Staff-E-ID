@@ -6,14 +6,16 @@ import React from "react";
 type fadeinProp={
     timeout : number,
     children : React.ReactElement,
-    style? : React.CSSProperties
+    isText? : boolean
     // ref? : React.Ref
 }
 
-export default function CustomFade({children, timeout, style} : fadeinProp){
+export default function CustomFade({children, timeout, isText} : fadeinProp){
     return (
         <Fade in={true} timeout={timeout}>
-            <Box>{children}</Box>
+            <Box sx={{
+                textAlign : isText?"center":null
+            }}>{children}</Box>
         </Fade>
     )
 }
