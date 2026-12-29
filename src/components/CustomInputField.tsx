@@ -57,6 +57,9 @@ export default function CustomInputField<T extends FieldValues>({
       <TextField
         sx={{
           ...style,
+          border: `1px solid ${!error ? "blue" : "red"}`,
+          padding: "4px",
+          borderRadius:"10px"
         }}
         slotProps={{
           input: {
@@ -75,7 +78,15 @@ export default function CustomInputField<T extends FieldValues>({
         placeholder={placeholder}
         {...field}
       />
-      {error && <Typography variant="overline" color="error" sx={{textTransform:"none"}}>{error.message}</Typography>}
+      {error && (
+        <Typography
+          variant="overline"
+          color="error"
+          sx={{ textTransform: "none" }}
+        >
+          {error.message}
+        </Typography>
+      )}
     </Box>
   );
 }

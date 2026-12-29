@@ -53,7 +53,10 @@ export default function CustomDropdownInput<T extends FieldValues>({
         )}
       </Typography>
 
-      <Select
+      <Select sx={{
+        border : `1px solid ${!error?'blue':'red'}`,
+        padding: "4px"
+      }}
         IconComponent={customDropdown}
         {...field}
         displayEmpty
