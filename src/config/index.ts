@@ -1,5 +1,6 @@
 import { idData, subsidiary } from "@/types";
 import * as z from "zod";
+import { da } from "zod/v4/locales";
 
 export const signInSchema = z.object({
   email: z
@@ -78,6 +79,21 @@ export const departments: subsidiary[] = Object.keys(
 export const idKey = "ID";
 export const f_loginKey = "FAILED_LOGIN";
 
+
+const passwordSchema = z.object({
+   password: z.string().length(6, "Password must be exactly 6 characters"),
+    confirmPassword: z.string(),
+})  .superRefine((data, ctx)=>{
+    if(data.password !== data.confirmPassword){
+      return ctx.addIssue({
+        code : 'custom',
+        message : 'Password mismatch',
+        path : ['confirmPassword']
+      })
+    }
+  })
+
+
 export const signUpSchema = z
   .object({
     fullname: z.string().min(6, "fullname must be at least 6 charcters"),
@@ -89,16 +105,17 @@ export const signUpSchema = z
       ),
     password: z.string().length(6, "Password must be exactly 6 characters"),
     confirmPassword: z.string(),
-    department: z.enum(departments).refine((val) => val.length >= 2),
+    department: z.enum(departments, "invalid Option"),
     phoneNo: z
       .string()
       .regex(
         /^(0|\+?234)(70|80|90|91|81|71)\d{8}$/,
         "Invalid Nigerian phone number",
       ),
-    gender: z.enum(gender).refine((val) => val.length >= 4),
-  })
-  .refine((data) => data.confirmPassword === data.password, {
-    message: "Password mismatch",
-    path: ["confirmPassword"],
-  });
+    gender: z.enum(gender, "Invalid Option")
+  }).and (passwordSchema)
+
+  // refine((data) => data.confirmPassword === data.password, {
+  //   message: "Password mismatch",
+  //   path: ["confirmPassword"],
+  // });

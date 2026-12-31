@@ -53,12 +53,10 @@ export default function CustomDropdownInput<T extends FieldValues>({
         )}
       </Typography>
 
-      <Select sx={{
-        border : `1px solid ${!error?'blue':'red'}`,
-        padding: "4px"
-      }}
+      <Select
         IconComponent={customDropdown}
         {...field}
+        error={!!error}
         displayEmpty
         renderValue={(selected) => {
           if (selected.length === 0) {
@@ -72,12 +70,27 @@ export default function CustomDropdownInput<T extends FieldValues>({
             return selected;
           }
         }}
+        sx={{
+          "& .MuiSelect-icon": {
+            pointerEvents: "auto",
+            cursor: "pointer",
+          },
+        }}
       >
         {options.map((option) => (
           <MenuItem value={option}>{option}</MenuItem>
         ))}
       </Select>
-      {error && <Typography variant="overline" color="error" sx={{textTransform:"none"}}>{error.message}</Typography>}
+      {error && (
+        <Typography
+          variant="overline"
+          color="error"
+          sx={{ textTransform: "none" }}
+        >
+          {error.message}
+        </Typography>
+      )}
+      {/* {error && <Typography variant="overline" color="error" sx={{textTransform:"none"}}>{error.message}</Typography>} */}
     </Box>
   );
 }

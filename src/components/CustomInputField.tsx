@@ -57,10 +57,8 @@ export default function CustomInputField<T extends FieldValues>({
       <TextField
         sx={{
           ...style,
-          border: `1px solid ${!error ? "blue" : "red"}`,
-          padding: "4px",
-          borderRadius:"10px"
         }}
+        error={!!error}
         slotProps={{
           input: {
             endAdornment: type == "password" && (
@@ -71,7 +69,7 @@ export default function CustomInputField<T extends FieldValues>({
               >
                 {reveal ? <VisibilityOffIcon /> : <VisibilityIcon />}
               </IconButton>
-            ),
+            )
           },
         }}
         type={!isPassword ? "text" : isPassword ? "password" : type}
