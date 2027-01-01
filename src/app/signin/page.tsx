@@ -19,7 +19,8 @@ import { signInSchema } from "@/config/index";
 import Link from "next/link";
 import CustomFade from "@/components/CustomFade";
 import MicroReveal from "@/components/MicroReveal";
-
+import { failedLoginCount } from "@/slices/failedLoginSlice";
+import {useSelector} from 'react-redux'
 export default function SignInPage() {
   const [disabled, setDisabled] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState<boolean>(false);
@@ -59,7 +60,9 @@ export default function SignInPage() {
       alert(error);
     }
   };
-
+  // To be used to disabled the login button after multiple retries until the max-login-retries
+  const failedLogin = useSelector(failedLoginCount);
+  
   return (
     <Box
       sx={{

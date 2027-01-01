@@ -5,6 +5,7 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 import { Roboto } from 'next/font/google'
 import { ThemeProvider } from "@mui/material/styles";
 import appTheme from "@/theme";
+import CustomStoreProvider from "./CustomStoreProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,11 +35,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased ${roboto.className}`}
     >
       <body className="min-h-full flex flex-col justify-center items-center">
-        <AppRouterCacheProvider options={{key : 'css'}}>
+        <CustomStoreProvider>
+          <AppRouterCacheProvider options={{key : 'css'}}>
           <ThemeProvider theme={appTheme}>
             {children}
           </ThemeProvider>
         </AppRouterCacheProvider>
+        </CustomStoreProvider>
       </body>
     </html>
   );

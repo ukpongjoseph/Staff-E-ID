@@ -57,6 +57,9 @@ export default function CustomInputField<T extends FieldValues>({
       <TextField
         sx={{
           ...style,
+          '& .MuiOutlinedInput-notchedOutline':{
+            borderColor : `${error?'red':'grey'}`
+          }
         }}
         error={!!error}
         slotProps={{

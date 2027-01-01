@@ -75,6 +75,9 @@ export default function CustomDropdownInput<T extends FieldValues>({
             pointerEvents: "auto",
             cursor: "pointer",
           },
+          '& .MuiOutlinedInput-notchedOutline':{
+            borderColor : `${error?'red':'grey'}`
+          }
         }}
       >
         {options.map((option) => (
